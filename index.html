@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUTIES | Hand-Selected Premium Nuts & Dry Fruits</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #14452F;
+            --dark-green: #0B2B1D;
+            --gold: #C89D3C;
+            --light-gold: #F5E6C4;
+            --cream-bg: #FDFBF7;
+            --text-dark: #2C2C2C;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            color: white;
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            background: #fff;
+        }
+
+        .brand-title h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .brand-title span {
+            font-size: 0.85rem;
+            color: var(--light-gold);
+            display: block;
+        }
+
+        .nav-btn {
+            background-color: var(--gold);
+            color: var(--dark-green);
+            padding: 8px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--light-gold);
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(11, 43, 29, 0.82), rgba(20, 69, 47, 0.88)), url('hero-banner.jpg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .hero .arabic-brand {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .hero h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            color: var(--light-gold);
+            font-size: 1.05rem;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid var(--gold);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--light-gold);
+        }
+
+        /* Products Section */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--primary-green);
