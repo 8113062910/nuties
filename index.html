@@ -89,7 +89,7 @@
 
         /* Hero Banner */
         .hero {
-            background: linear-gradient(rgba(11, 43, 29, 0.82), rgba(20, 69, 47, 0.88)), url('hero-banner.jpg') center/cover no-repeat;
+            background: linear-gradient(rgba(11, 43, 29, 0.85), rgba(20, 69, 47, 0.9)), url('hero-banner.jpg') center/cover no-repeat;
             color: white;
             text-align: center;
             padding: 70px 20px;
@@ -150,3 +150,183 @@
             font-family: 'Cinzel', serif;
             font-size: 2rem;
             color: var(--primary-green);
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 22px;
+            border: 1px solid #e6dec8;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(20, 69, 47, 0.12);
+        }
+
+        .product-card h4 {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .product-card p {
+            font-size: 0.92rem;
+            color: #444;
+            margin-bottom: 18px;
+        }
+
+        .order-btn {
+            display: inline-block;
+            text-align: center;
+            background-color: var(--whatsapp-green);
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.2s ease;
+        }
+
+        .order-btn:hover {
+            opacity: 0.92;
+        }
+
+        /* Info & Credentials Box */
+        .info-box {
+            background: #fff;
+            border-left: 5px solid var(--gold);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 50px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+        }
+
+        .info-box h4 {
+            color: var(--primary-green);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .info-list {
+            list-style: none;
+            font-size: 0.95rem;
+        }
+
+        .info-list li {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: var(--light-gold);
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 60px;
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-logo">
+            <img src="logo.png" alt="NUTIES Logo" onerror="this.style.display='none'">
+            <div class="brand-title">
+                <h1>NUTIES</h1>
+                <span>نوتيـز</span>
+            </div>
+        </div>
+        <a href="#products" class="nav-btn">Explore</a>
+    </header>
+
+    <section class="hero">
+        <div class="arabic-brand">نوتيـز</div>
+        <h2>Hand-Selected Premium Nuts & Dry Fruits</h2>
+        <p>Freshly packed quality nuts and dry fruits crafted for everyday nutrition, gifting, and family tables.</p>
+        <div class="badges">
+            <span class="badge">Fresh & Hygienic Packing</span>
+            <span class="badge">FSSAI Reg: 21326227000723</span>
+            <span class="badge">Udyam: UDYAM-KL-09-0123976</span>
+        </div>
+    </section>
+
+    <main class="container" id="products">
+        <div class="section-heading">
+            <h3>Our Selection</h3>
+            <p>Tap any item below to enquire or place an order directly on WhatsApp</p>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <div>
+                    <h4>Premium Cashews</h4>
+                    <p>Crisp, rich, and carefully graded whole cashews packed for freshness and natural taste.</p>
+                </div>
+                <a class="order-btn" href="https://wa.me/918113062910?text=Hello%20NUTIES%2C%20I%20would%20like%20to%20enquire%20about%20Premium%20Cashews." target="_blank">Order on WhatsApp</a>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <h4>California Almonds</h4>
+                    <p>Wholesome, crunchy almonds rich in natural nutrients for daily snacking and recipes.</p>
+                </div>
+                <a class="order-btn" href="https://wa.me/918113062910?text=Hello%20NUTIES%2C%20I%20would%20like%20to%20enquire%20about%20California%20Almonds." target="_blank">Order on WhatsApp</a>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <h4>Select Dates</h4>
+                    <p>Naturally sweet, soft, and flavorful dates selected for quality and everyday enjoyment.</p>
+                </div>
+                <a class="order-btn" href="https://wa.me/918113062910?text=Hello%20NUTIES%2C%20I%20would%20like%20to%20enquire%20about%20Select%20Dates." target="_blank">Order on WhatsApp</a>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <h4>Golden Raisins</h4>
+                    <p>Plump and naturally sweet raisins ideal for snacks, desserts, and festive packs.</p>
+                </div>
+                <a class="order-btn" href="https://wa.me/918113062910?text=Hello%20NUTIES%2C%20I%20would%20like%20to%20enquire%20about%20Golden%20Raisins." target="_blank">Order on WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h4>Business & Contact Details</h4>
+            <ul class="info-list">
+                <li><strong>Brand:</strong> NUTIES</li>
+                <li><strong>Location:</strong> Velimukku, Padikkal, Malappuram, Kerala</li>
+                <li><strong>WhatsApp / Phone:</strong> +91 8113 062 910</li>
+                <li><strong>Email:</strong> nuties.in@gmail.com</li>
+                <li><strong>Instagram:</strong> @Nuties.in</li>
+                <li><strong>FSSAI Registration:</strong> 21326227000723</li>
+                <li><strong>Udyam Registration:</strong> UDYAM-KL-09-0123976</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 NUTIES. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
