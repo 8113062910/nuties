@@ -114,7 +114,29 @@
         }
 
         .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(20, 69, 47, 0.12); }
-        .product-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; background: #f8f4ea; }
+
+        .img-wrapper {
+            width: 100%; height: 220px; border-radius: 12px; margin-bottom: 16px;
+            background: linear-gradient(135deg, #FBF6E9, #EFE2C4);
+            border: 1px dashed var(--gold);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; position: relative;
+        }
+
+        .img-wrapper img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+
+        .img-placeholder {
+            text-align: center; color: var(--primary-green);
+            font-family: 'Cinzel', serif; font-size: 1.15rem; padding: 12px;
+        }
+
+        .img-placeholder span {
+            display: block; font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem; color: #8A6820; margin-top: 4px;
+        }
+
         .product-card h4 { color: var(--primary-green); font-size: 1.25rem; margin-bottom: 8px; }
         .pack-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
         .pack-tag {
@@ -182,6 +204,7 @@
             <a href="roasted-cashew.html">Roasted Cashew</a>
             <a href="badam.html">Badam</a>
             <a href="mixed-nuts.html">Mixed Nuts</a>
+            <a href="black-raisins.html">Black Raisins</a>
         </nav>
     </header>
 
@@ -203,9 +226,13 @@
         </div>
 
         <div class="product-grid">
+            <!-- 1. Dates -->
             <div class="product-card">
                 <div>
-                    <img src="250g-dates.jpg" alt="NUTIES Select Dates">
+                    <div class="img-wrapper">
+                        <img src="250g-dates.jpg" alt="NUTIES Select Dates" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="img-placeholder" style="display:none;">NUTIES Dates<span>100g • 250g • 500g • 1kg</span></div>
+                    </div>
                     <h4>Select Dates</h4>
                     <div class="pack-tags">
                         <span class="pack-tag">100g</span>
@@ -221,9 +248,13 @@
                 </div>
             </div>
 
+            <!-- 2. Cashew -->
             <div class="product-card">
                 <div>
-                    <img src="250g-cashew.jpg" alt="NUTIES Premium Cashews" onerror="this.src='250g-dates.jpg'">
+                    <div class="img-wrapper">
+                        <img src="250g-cashew.jpg" alt="NUTIES Premium Cashews" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="img-placeholder" style="display:none;">NUTIES Cashews<span>100g • 250g</span></div>
+                    </div>
                     <h4>Premium Cashews</h4>
                     <div class="pack-tags">
                         <span class="pack-tag">100g</span>
@@ -237,9 +268,13 @@
                 </div>
             </div>
 
+            <!-- 3. Roasted Cashew -->
             <div class="product-card">
                 <div>
-                    <img src="250g-roasted-cashew.jpg" alt="NUTIES Roasted Cashews" onerror="this.src='250g-dates.jpg'">
+                    <div class="img-wrapper">
+                        <img src="250g-roasted-cashew.jpg" alt="NUTIES Roasted Cashews" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="img-placeholder" style="display:none;">NUTIES Roasted Cashews<span>100g • 250g</span></div>
+                    </div>
                     <h4>Roasted Cashews</h4>
                     <div class="pack-tags">
                         <span class="pack-tag">100g</span>
@@ -253,9 +288,13 @@
                 </div>
             </div>
 
+            <!-- 4. Badam -->
             <div class="product-card">
                 <div>
-                    <img src="250g-badam.jpg" alt="NUTIES California Badam" onerror="this.src='250g-dates.jpg'">
+                    <div class="img-wrapper">
+                        <img src="250g-badam.jpg" alt="NUTIES California Badam" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="img-placeholder" style="display:none;">NUTIES Badam<span>100g • 250g</span></div>
+                    </div>
                     <h4>California Badam (Almonds)</h4>
                     <div class="pack-tags">
                         <span class="pack-tag">100g</span>
@@ -269,9 +308,13 @@
                 </div>
             </div>
 
+            <!-- 5. Mixed Nuts -->
             <div class="product-card">
                 <div>
-                    <img src="250g-mixed-nuts.jpg" alt="NUTIES Royal Mixed Nuts" onerror="this.src='250g-dates.jpg'">
+                    <div class="img-wrapper">
+                        <img src="250g-mixed-nuts.jpg" alt="NUTIES Royal Mixed Nuts" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="img-placeholder" style="display:none;">NUTIES Mixed Nuts<span>100g • 250g</span></div>
+                    </div>
                     <h4>Royal Mixed Nuts</h4>
                     <div class="pack-tags">
                         <span class="pack-tag">100g</span>
@@ -282,6 +325,26 @@
                 <div class="btn-group">
                     <a class="details-btn" href="mixed-nuts.html">View Sizes & Details</a>
                     <a class="order-btn" href="https://wa.me/918113062910?text=Hello%20NUTIES%2C%20I%20would%20like%20to%20order%20Royal%20Mixed%20Nuts." target="_blank">Order on WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- 6. Black Raisins -->
+            <div class="product-card">
+                <div>
+                    <div class="img-wrapper">
+                        <img src="250g-black-raisins.jpg" alt="NUTIES Premium Black Raisins" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="img-placeholder" style="display:none;">NUTIES Black Raisins<span>100g • 250g</span></div>
+                    </div>
+                    <h4>Premium Black Raisins</h4>
+                    <div class="pack-tags">
+                        <span class="pack-tag">100g</span>
+                        <span class="pack-tag">250g</span>
+                    </div>
+                    <p>Plump, juicy, and naturally sweet seedless black raisins rich in iron, antioxidants, and natural energy.</p>
+                </div>
+                <div class="btn-group">
+                    <a class="details-btn" href="black-raisins.html">View Sizes & Details</a>
+                    <a class="order-btn" href="https://wa.me/918113062910?text=Hello%20NUTIES%2C%20I%20would%20like%20to%20order%20Premium%20Black%20Raisins." target="_blank">Order on WhatsApp</a>
                 </div>
             </div>
         </div>
