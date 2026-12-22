@@ -87,7 +87,6 @@
             box-shadow: 0 3px 8px rgba(184, 139, 42, 0.3);
         }
 
-        /* പുതിയ ബാനർ ഫോട്ടോ - ഒരു ഓവർലേയും ഇല്ലാതെ വ്യക്തമായി കാണാൻ */
         .hero-banner-section {
             max-width: 1200px;
             margin: 24px auto 0;
@@ -104,7 +103,6 @@
             background: #FBF6E9;
         }
 
-        /* ബാനറിന് താഴെ ചെറിയ ലൈറ്റ് ഇൻട്രോ ബോക്സ് */
         .hero-intro-strip {
             max-width: 1200px;
             margin: 18px auto 0;
@@ -316,7 +314,7 @@
     </header>
 
     <section class="hero-banner-section">
-        <img src="hero-banner.jpg" alt="NUTIES Premium Nuts & Dry Fruits Collection">
+        <img src="hero-banner.jpg" alt="NUTIES Premium Nuts & Dry Fruits Collection" onerror="this.style.display='none'">
     </section>
 
     <section class="hero-intro-strip">
@@ -343,7 +341,7 @@
             <div class="product-card">
                 <div>
                     <div class="img-wrapper">
-                        <img src="500g-dates.jpg" alt="NUTIES Select Dates" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <img src="500g-dates.jpg" data-fallbacks="1kg-dates.jpg,dates.jpg" alt="NUTIES Select Dates" onerror="handleHomeImgFallback(this)">
                         <div class="img-placeholder" style="display:none;">NUTIES Dates<span>تمر مختار • ٥٠٠غ - ١كغ</span></div>
                     </div>
                     <h4>Select Dates</h4>
@@ -365,7 +363,7 @@
             <div class="product-card">
                 <div>
                     <div class="img-wrapper">
-                        <img src="100g-cashew.jpg" alt="NUTIES Premium Cashews" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <img src="100g-cashew.jpg" data-fallbacks="250g-cashew.jpg,cashew.jpg" alt="NUTIES Premium Cashews" onerror="handleHomeImgFallback(this)">
                         <div class="img-placeholder" style="display:none;">NUTIES Cashews<span>كاجو فاخر • ١٠٠غ - ٢٥٠غ</span></div>
                     </div>
                     <h4>Premium Cashews</h4>
@@ -387,7 +385,7 @@
             <div class="product-card">
                 <div>
                     <div class="img-wrapper">
-                        <img src="250g-roastedcashew.jpg" alt="NUTIES Roasted Cashews" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <img src="250g-roastedcashew.jpg" data-fallbacks="100g-roastedcashew.jpg,roasted-cashew.jpg" alt="NUTIES Roasted Cashews" onerror="handleHomeImgFallback(this)">
                         <div class="img-placeholder" style="display:none;">NUTIES Roasted Cashews<span>كاجو محمص • ١٠٠غ - ٢٥٠غ</span></div>
                     </div>
                     <h4>Roasted Cashews</h4>
@@ -409,7 +407,7 @@
             <div class="product-card">
                 <div>
                     <div class="img-wrapper">
-                        <img src="250g-badam.jpg" alt="NUTIES California Almonds" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <img src="250g-badam.jpg" data-fallbacks="250g-almond.jpg,100g-almond.jpg,badam.jpg,almonds.jpg" alt="NUTIES California Almonds" onerror="handleHomeImgFallback(this)">
                         <div class="img-placeholder" style="display:none;">NUTIES Almonds<span>لوز كاليفورنيا • ١٠٠غ - ٢٥٠غ</span></div>
                     </div>
                     <h4>California Almonds</h4>
@@ -431,7 +429,7 @@
             <div class="product-card">
                 <div>
                     <div class="img-wrapper">
-                        <img src="100g-mixednuts.jpg" alt="NUTIES Royal Mixed Nuts" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <img src="100g-mixednuts.jpg" data-fallbacks="250g-mixednuts.jpg,mixed-nuts.jpg" alt="NUTIES Royal Mixed Nuts" onerror="handleHomeImgFallback(this)">
                         <div class="img-placeholder" style="display:none;">NUTIES Mixed Nuts<span>مكسرات مشكلة ملكية • ١٠٠غ - ٢٥٠غ</span></div>
                     </div>
                     <h4>Royal Mixed Nuts</h4>
@@ -453,7 +451,7 @@
             <div class="product-card">
                 <div>
                     <div class="img-wrapper">
-                        <img src="250g-blackraisins.jpg" alt="NUTIES Premium Black Raisins" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <img src="250g-blackraisins.jpg" data-fallbacks="100g-blackraisins.jpg,black-raisins.jpg" alt="NUTIES Premium Black Raisins" onerror="handleHomeImgFallback(this)">
                         <div class="img-placeholder" style="display:none;">NUTIES Black Raisins<span>زبيب أسود فاخر • ١٠٠غ - ٢٥٠غ</span></div>
                     </div>
                     <h4>Premium Black Raisins</h4>
@@ -522,6 +520,25 @@
         <p>&copy; 2026 NUTIES. Selected with Care, Packed with Love.</p>
         <p class="ar-foot" lang="ar" dir="rtl">نوتيـز • مختارة بعناية ومغلفة بحب</p>
     </footer>
+
+    <script>
+    function handleHomeImgFallback(img) {
+        const list = (img.getAttribute('data-fallbacks') || '')
+            .split(',')
+            .map(s => s.trim())
+            .filter(Boolean);
+        const idx = parseInt(img.dataset.fbIdx || '0', 10);
+        if (idx < list.length) {
+            img.dataset.fbIdx = String(idx + 1);
+            img.src = list[idx];
+            return;
+        }
+        img.style.display = 'none';
+        if (img.nextElementSibling) {
+            img.nextElementSibling.style.display = 'block';
+        }
+    }
+    </script>
 
 </body>
 </html>
